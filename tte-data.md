@@ -43,6 +43,8 @@ Stratified for event number (RTTE) and study arm:
             sim_cols = list(dv = "dv", idv="t"),
             obs_cols = list(idv = "t"), verbose=TRUE)
 
+With `rtte_calc_diff = TRUE`, the event number is assigned in order of event time, before the gap times (time since the previous event) are calculated, so the panel for event _k_ shows the _k_-th event of each subject. For simulated data, gap times are calculated within each simulation and subject.
+
 ## Confidence intervals
 
 The `ci` argument sets the confidence interval of the Kaplan-Meier curve of the observed data, and `ci_sim` (default `c(0.05, 0.95)`) the confidence interval of the Kaplan-Meier curves from the simulated data:
