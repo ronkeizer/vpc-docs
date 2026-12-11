@@ -28,6 +28,13 @@ Bins can also be determined per stratum with `bin_by_strata = TRUE`, see [Binnin
 
 ## Censored values in the vpcdb object
 
-Internally, censored values are represented as `-Inf` (below `lloq`) or `Inf` (above `uloq`), also after prediction- or reference-correction. They are returned that way in `obs$dv` and `sim$dv` of the vpcdb object (`vpcdb = TRUE`), and are not drawn by `plot_vpc()`. Code that used `is.na()` to find censored values in the vpcdb data should use `is.infinite()` instead. The `log_y` floor (`log_y_min`) does not apply to censored values.
+In the vpcdb object (`vpcdb = TRUE`), censored values are returned as `NA` in `obs$dv`, as in vpc 1.2.4 and earlier. Simulated values in `sim$dv` are only censored (and returned as `NA`) for prediction- or reference-corrected VPCs. Otherwise they are kept as is: `vpc()` uses them for the prediction intervals, and `vpc_cens()` calculates the fraction below/above the limit from them. Censored observations are not drawn by `plot_vpc()`, and the `log_y` floor (`log_y_min`) does not apply to them.
+
+    db <- vpc(sim = simple_data$sim, obs = simple_data$obs, lloq = 30, vpcdb = TRUE)
+    sum(is.na(db$obs$dv))  # number of censored observations
+
+Since missing values are removed with a warning (see above), an `NA` in `obs$dv` of the vpcdb always means a censored value.
+
+_Note: vpc 1.3.5 to 1.3.10 returned censored values as `-Inf` (below `lloq`) or `Inf` (above `uloq`) instead of `NA`. Internally, censored values are still represented that way, also after prediction- or reference-correction._
 
 `quantile_cens()` follows the same conventions: `-Inf`/`Inf` (and values beyond `limit`) are censored, and `NA` is ignored.

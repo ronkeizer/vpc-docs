@@ -42,4 +42,4 @@ If you want to use a standard or custom ggplot-theme, just add it on top (load t
 
 See the customization section for more information regarding theming and plotting.
 
-_Note: in the vpcdb object, censored observations are stored as `-Inf` (below `lloq`) or `Inf` (above `uloq`), see [Censored data](censored-data.md)._
+_Note: in the vpcdb object, censored observations are returned as `NA` in `obs$dv`, see [Censored data](censored-data.md)._

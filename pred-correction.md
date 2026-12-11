@@ -8,6 +8,8 @@ An explanation of prediction-correction and why it is (sometimes) necessary is p
 
 _Note: if there is a lower limit to the observations, this needs to be specified too using the `pred_corr_lower_bnd=` argument._
 
+_Note: records for which the (multiplicative) correction fails, e.g. because `PRED` equals a nonzero `pred_corr_lower_bnd` (division by zero), are excluded from the VPC with a warning. Records with `PRED` equal to 0 are not corrected._
+
 The population prediction is read from the `pred` column (`PRED` for NONMEM data). When PRED is taken from the simulated data, the first replicate is used, so its records (`id`, `idv`) should be in the same order as the observed data.
 
 ### Additive (LTBS) correction
